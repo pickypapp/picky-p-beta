@@ -1,39 +1,1001 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Picky P — Download the Beta</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Picky P — For picky people. It's all FREE — no subscription, no paywall. One free app instead of 10–15 different health and food apps. Picky P is everything food: swipe real photos of food, snap a plate to track its calories, keep a virtual kitchen with no expired food, and tap Travel to eat like a local anywhere. Chef P — your personal AI chef — remembers your likes, dislikes, and allergies. The Android beta is live now — free to download, free to use." />
+<link rel="icon" href="data:," />
+<title>Picky P — Everything Food. And It's All Free.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet" />
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; background:#F3E9C8; color:#0E4A5A; text-align:center; padding:32px 18px 48px; }
-  img.chef { width:170px; height:170px; border-radius:36px; margin:10px auto 6px; display:block; }
-  h1 { font-size:2.1rem; letter-spacing:.5px; }
-  .tag { font-size:1.05rem; margin:8px auto 26px; max-width:340px; }
-  .dl-btn { display:block; background:#0E4A5A; color:#F3E9C8; font-size:1.35rem; font-weight:700; text-decoration:none; padding:20px 24px; border-radius:18px; max-width:360px; margin:0 auto; border:3px solid #EBB54A; }
-  .dl-btn:active { background:#0a3542; }
-  .meta { margin-top:12px; font-size:.92rem; }
-  .steps { text-align:left; max-width:360px; margin:34px auto 0; background:#fffdf4; border-radius:16px; padding:20px 22px; }
-  .steps h2 { font-size:1.1rem; text-align:center; margin-bottom:12px; }
-  .steps li { margin:10px 0 10px 18px; font-size:.98rem; line-height:1.35; }
-  .free { margin-top:26px; font-weight:700; color:#0E4A5A; }
+  :root{
+    --teal:#0E4A5A;
+    --teal-deep:#093845;
+    --teal-ink:#0B3542;
+    --gold:#EBB54A;
+    --gold-soft:#F6CE7A;
+    --peach:#FF9E7D;
+    --cream:#F3E9C8;
+    --cream-card:#FFF9E8;
+    --paper:#FBF6E3;
+    --ink:#14313B;
+    --ink-soft:#3D5A63;
+    --line:rgba(14,74,90,.16);
+    --shadow:0 18px 40px rgba(9,56,69,.22);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0A2E39;
+      --cream-card:#103D4B;
+      --cream:#F3E9C8;
+      --ink:#F3E9C8;
+      --ink-soft:#C9D8D2;
+      --line:rgba(243,233,200,.18);
+      --shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"DM Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  .wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+  h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+  p{margin:0}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(700px 340px at 85% -60px, rgba(235,181,74,.28), transparent 65%),
+      radial-gradient(560px 300px at -10% 30%, rgba(255,158,125,.16), transparent 60%),
+      linear-gradient(180deg,var(--teal) 0%,var(--teal-deep) 100%);
+    color:var(--cream);
+    text-align:center;
+    padding:28px 0 0;
+    overflow:hidden;
+  }
+  .soon-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1.5px solid var(--gold);color:var(--gold-soft);
+    border-radius:999px;padding:8px 16px;
+    font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .soon-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--peach);flex:none}
+  .hero-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 16px}
+  .free-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--gold);color:var(--teal-deep);
+    border:1.5px solid var(--gold);
+    border-radius:999px;padding:8px 16px;
+    font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;
+    box-shadow:0 6px 18px rgba(235,181,74,.45);
+  }
+  .free-hero{
+    margin:20px auto 0;max-width:560px;padding:0 16px;
+  }
+  .free-hero-inner{
+    background:var(--gold);color:var(--teal-deep);
+    border-radius:18px;padding:16px 18px 14px;
+    box-shadow:0 12px 28px rgba(0,0,0,.28);
+  }
+  .free-hero-inner strong{
+    display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;
+    font-size:clamp(30px,7vw,42px);line-height:.95;letter-spacing:.01em;
+  }
+  .free-hero-inner span{
+    display:block;margin-top:6px;font-size:14.5px;font-weight:800;line-height:1.35;
+  }
+  .free-band{
+    background:var(--gold);color:var(--teal-deep);
+    text-align:center;padding:18px 16px;
+    border-top:3px solid var(--teal-deep);border-bottom:3px solid var(--teal-deep);
+  }
+  .free-band strong{
+    display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;
+    font-size:clamp(28px,6.5vw,40px);line-height:1;
+  }
+  .free-band p{margin-top:6px;font-size:15px;font-weight:800;line-height:1.4}
+  .free-tag{
+    display:inline-block;background:var(--gold);color:var(--teal-deep);
+    font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;
+    padding:5px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;
+    border:1.5px solid var(--teal-deep);
+  }
+  .free-line{
+    margin-top:14px;display:inline-flex;align-items:center;gap:8px;
+    background:var(--teal-deep);color:var(--gold);
+    font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+    padding:9px 16px;border-radius:999px;
+  }
+  @media (prefers-color-scheme: dark){.free-line{background:var(--gold);color:var(--teal-deep)}}
+  .hero-logo{
+    width:min(440px,84vw);height:auto;aspect-ratio:3/2;object-fit:contain;
+    margin:16px auto 0;
+    border-radius:18px;
+  }
+  .hero h1{
+    font-size:clamp(38px,8.5vw,64px);
+    color:#fff;margin-top:26px;padding:0 16px;
+  }
+  .hero h1 em{font-style:normal;color:var(--gold-soft)}
+  .hero .sub{
+    margin:14px auto 0;max-width:38ch;padding:0 20px;
+    font-size:clamp(16px,4.4vw,19px);line-height:1.5;color:#E9E2C8;
+  }
+  .hero .sub strong{color:#fff}
+  .hero-oneline{
+    display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+    background:var(--gold);color:var(--teal-deep);
+    font-weight:900;font-size:14px;letter-spacing:.02em;
+    padding:9px 16px;border-radius:999px;
+  }
+  .hero-oneline span{opacity:.75;font-weight:700}
+  .stores{
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+    margin:24px 16px 0;
+  }
+  .store{
+    display:flex;align-items:center;gap:10px;
+    background:rgba(243,233,200,.08);
+    border:1px solid rgba(243,233,200,.35);
+    border-radius:14px;padding:10px 16px;text-align:left;
+  }
+  .store svg{flex:none}
+  .store small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#D8D2B4}
+  .store strong{display:block;font-size:16px;color:#fff;line-height:1.2}
+  .hero-strip{
+    margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+    padding:0 6px;
+  }
+  .hero-strip figure{margin:0;height:110px;overflow:hidden;border-radius:14px 14px 0 0}
+  .hero-strip img{width:100%;height:100%;object-fit:cover}
+  @media(min-width:700px){.hero-strip figure{height:170px}}
+
+  /* ---------- FROM A REEL ---------- */
+  .from-reel{
+    margin-top:26px;background:var(--cream-card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px;
+    display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  }
+  .from-reel .playbubble{
+    width:48px;height:48px;flex:none;border-radius:50%;
+    background:var(--teal);display:grid;place-items:center;
+  }
+  @media (prefers-color-scheme: dark){.from-reel .playbubble{background:var(--gold)}}
+  .from-reel .txt{flex:1;min-width:min(240px,100%)}
+  .from-reel .txt strong{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:21px;display:block}
+  .from-reel .txt p{margin-top:4px;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+  .watch-btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;
+    background:var(--gold);color:var(--teal-deep);text-decoration:none;
+    font-weight:900;font-size:15px;padding:11px 20px;border-radius:999px;
+  }
+  .watch-btn:active{transform:scale(.97)}
+  .bite-watch{margin-top:18px;text-align:center}
+  .bite-watch p{font-size:15px;color:var(--ink-soft);margin-bottom:12px}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:52px 0 8px}
+  .kicker{
+    display:flex;align-items:center;gap:10px;
+    font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);
+  }
+  @media (prefers-color-scheme: dark){.kicker{color:var(--gold-soft)}}
+  .kicker::after{content:"";height:2px;flex:1;background:var(--line);border-radius:2px}
+  .sec-title{font-size:clamp(28px,6.5vw,40px);margin-top:12px;color:var(--ink)}
+  .sec-lede{margin-top:10px;font-size:17px;line-height:1.55;color:var(--ink-soft);max-width:52ch}
+
+  /* ---------- SWIPE DEMO ---------- */
+  .demo{
+    margin-top:22px;background:var(--teal);border-radius:26px;
+    padding:22px 16px 20px;color:var(--cream);
+    box-shadow:var(--shadow);
+  }
+  .demo-head{display:flex;align-items:center;gap:12px}
+  .demo-head img{width:52px;height:52px;border-radius:14px}
+  .demo-head strong{font-size:19px;color:#fff;display:block;line-height:1.2}
+  .demo-head span{font-size:14px;color:#D8D2B4}
+  .deck{position:relative;height:400px;margin-top:18px;touch-action:pan-y}
+  @media(min-width:700px){.deck{height:440px}}
+  .card{
+    position:absolute;inset:0;border-radius:20px;overflow:hidden;
+    background:#0A3542;box-shadow:0 14px 30px rgba(0,0,0,.35);
+    will-change:transform;user-select:none;-webkit-user-select:none;
+  }
+  .card img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .card .label{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:44px 16px 14px;color:#fff;
+    background:linear-gradient(180deg,transparent,rgba(6,35,44,.88));
+    display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  }
+  .card .label strong{font-family:"DM Serif Display",Georgia,serif;font-size:26px;font-weight:400;line-height:1.1}
+  .card .label span{font-size:13px;font-weight:700;background:rgba(243,233,200,.18);border:1px solid rgba(243,233,200,.4);padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .stamp{
+    position:absolute;top:16px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+    font-size:20px;padding:6px 14px;border-radius:10px;border:3px solid;opacity:0;pointer-events:none;
+  }
+  .stamp.yum{left:16px;color:var(--gold);border-color:var(--gold);transform:rotate(-10deg)}
+  .stamp.pass{right:16px;color:var(--peach);border-color:var(--peach);transform:rotate(10deg)}
+  .demo-actions{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+  .act{
+    border:none;border-radius:50%;display:grid;place-items:center;
+    width:64px;height:64px;min-height:64px;
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+  }
+  .act.pass{background:var(--cream);color:var(--teal)}
+  .act.yum{background:var(--gold);color:var(--teal-deep);width:76px;height:76px;min-height:76px}
+  .act.undo{background:transparent;color:var(--cream);border:2px solid rgba(243,233,200,.5);width:48px;height:48px;min-height:48px;box-shadow:none}
+  .act:active{transform:scale(.94)}
+  .act:disabled{opacity:.35;cursor:default}
+  .demo-status{min-height:24px;text-align:center;margin-top:14px;font-size:15px;font-weight:700;color:var(--gold-soft)}
+  .demo-done{text-align:center;padding:34px 10px 10px}
+  .demo-done img{width:110px;height:110px;border-radius:26px;margin:0 auto 14px}
+  .demo-done strong{font-family:"DM Serif Display",Georgia,serif;font-size:26px;color:#fff;display:block;font-weight:400}
+  .demo-done p{margin-top:8px;color:#D8D2B4;font-size:15px;line-height:1.5}
+  .restart{
+    margin-top:16px;background:var(--gold);color:var(--teal-deep);border:none;
+    font-weight:900;padding:12px 22px;border-radius:999px;font-size:16px;
+  }
+  .hint{text-align:center;margin-top:8px;font-size:13px;color:#B9C4BC}
+
+  /* ---------- STEPS ---------- */
+  .steps{display:grid;gap:14px;margin-top:22px}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{
+    background:var(--cream-card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .step figure{margin:0;height:170px}
+  .step figure img{width:100%;height:100%;object-fit:cover}
+  .step .body{padding:18px}
+  .step .num{
+    display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;
+    background:var(--teal);color:var(--gold-soft);font-weight:900;font-size:16px;
+  }
+  @media (prefers-color-scheme: dark){.step .num{background:var(--gold);color:var(--teal-deep)}}
+  .step h3{margin:12px 0 6px;font-size:21px;font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+  .step p{font-size:15.5px;line-height:1.55;color:var(--ink-soft)}
+  .ways{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .ways span{font-size:13px;font-weight:800;border:1.5px solid var(--teal);color:var(--teal);border-radius:999px;padding:6px 12px}
+  @media (prefers-color-scheme: dark){.ways span{border-color:var(--gold);color:var(--gold-soft)}}
+
+  /* ---------- CHEF P ---------- */
+  .chefp{
+    margin-top:22px;border-radius:26px;overflow:hidden;
+    background:linear-gradient(150deg,var(--teal) 0%,var(--teal-deep) 100%);
+    color:var(--cream);display:grid;
+  }
+  @media(min-width:760px){.chefp{grid-template-columns:1fr 1fr}}
+  .chefp .copy{padding:26px 22px}
+  .chefp h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:30px;color:#fff;margin:0}
+  .chefp .copy>p{margin-top:10px;font-size:16px;line-height:1.55;color:#E9E2C8}
+  .memory{padding:0 22px 26px}
+  @media(min-width:760px){.memory{padding:26px 22px 26px 0}}
+  .memory .box{
+    background:rgba(243,233,200,.07);border:1px solid rgba(243,233,200,.25);
+    border-radius:18px;padding:16px;
+  }
+  .memory .box small{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{font-size:14px;font-weight:700;padding:8px 13px;border-radius:999px;background:rgba(255,158,125,.16);border:1.5px solid var(--peach);color:#FFD9CB}
+  .chip.good{background:rgba(235,181,74,.14);border-color:var(--gold);color:var(--gold-soft)}
+  .memory .note{margin-top:12px;font-size:13.5px;color:#B9C4BC;line-height:1.5}
+  .chefp .box{
+    margin-top:18px;background:rgba(243,233,200,.07);
+    border:1px solid rgba(243,233,200,.25);border-radius:18px;padding:16px;
+  }
+  .chefp .box small{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft)}
+  .chefp .box .note{margin-top:12px;font-size:13.5px;color:#B9C4BC;line-height:1.5}
+  .jobs{padding:2px 22px 26px;display:flex;flex-direction:column}
+  @media(min-width:760px){.jobs{padding:26px 22px 26px 0}}
+  .job{padding:13px 0;border-top:1px solid rgba(243,233,200,.18)}
+  .job:first-child{padding-top:0;border-top:none}
+  .job:last-child{padding-bottom:0}
+  .job strong{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;color:var(--gold-soft)}
+  .job p{margin-top:3px;font-size:15px;line-height:1.5;color:#E9E2C8}
+
+  /* ---------- FIVE TABS ---------- */
+  .tabsbar{
+    margin-top:22px;background:var(--teal-deep);border-radius:20px;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+    padding:16px 8px 12px;box-shadow:var(--shadow);
+  }
+  .tab{display:flex;flex-direction:column;align-items:center;gap:8px;color:#C9D8D2;font-size:12.5px;font-weight:800;text-align:center}
+  .tab .bubble{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(243,233,200,.1);border:1px solid rgba(243,233,200,.25)}
+  .tab.centre{color:var(--gold-soft)}
+  .tab.centre .bubble{width:56px;height:56px;background:var(--gold);border:none;color:var(--teal-deep);margin-top:-22px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+  .tabnotes{display:grid;gap:12px;margin-top:18px}
+  @media(min-width:860px){.tabnotes{grid-template-columns:repeat(5,1fr)}}
+  .tabnote{background:var(--cream-card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .tabnote strong{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:18px;display:block}
+  .tabnote p{margin-top:4px;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+
+  /* ---------- NEVER SEEN BEFORE ---------- */
+  .feats{margin-top:24px;border-top:2px solid var(--line)}
+  .feat{
+    display:grid;gap:4px;padding:20px 2px;
+    border-bottom:2px solid var(--line);
+  }
+  @media(min-width:760px){
+    .feat{grid-template-columns:52px 240px 1fr;gap:18px;align-items:baseline;padding:22px 2px}
+  }
+  .feat .fno{
+    font-family:"DM Serif Display",Georgia,serif;font-size:26px;color:var(--gold);
+    line-height:1;
+  }
+  .feat h3{margin:0;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:23px;color:var(--ink)}
+  .feat h3 .newtag{
+    display:inline-block;vertical-align:middle;margin-left:8px;
+    font-family:"DM Sans",sans-serif;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+    background:var(--peach);color:var(--teal-deep);border-radius:999px;padding:4px 10px;
+  }
+  .feat p{font-size:16px;line-height:1.55;color:var(--ink-soft);max-width:56ch}
+  .feat p strong{color:var(--ink)}
+
+  /* ---------- ONE FOR ALL ---------- */
+  .oneforall{
+    margin-top:26px;border-radius:26px;overflow:hidden;
+    background:var(--cream-card);border:1px solid var(--line);
+    padding:26px 20px 24px;box-shadow:var(--shadow);
+  }
+  .oneforall-top{text-align:center;max-width:640px;margin:0 auto}
+  .oneforall-top .bigcount{
+    font-family:"DM Serif Display",Georgia,serif;
+    font-size:clamp(34px,7vw,52px);line-height:.95;color:var(--ink);
+  }
+  .oneforall-top .bigcount em{font-style:normal;color:var(--teal)}
+  @media (prefers-color-scheme: dark){.oneforall-top .bigcount em{color:var(--gold-soft)}}
+  .oneforall-top p{margin-top:12px;font-size:16.5px;line-height:1.55;color:var(--ink-soft)}
+  .oneforall-top p strong{color:var(--ink)}
+  .appgrid{
+    margin-top:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+  }
+  @media(min-width:700px){.appgrid{grid-template-columns:repeat(4,1fr)}}
+  .appchip{
+    display:flex;align-items:center;gap:9px;
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:11px 12px;font-size:13.5px;font-weight:700;line-height:1.25;color:var(--ink-soft);
+  }
+  .appchip i{
+    width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;
+    background:rgba(14,74,90,.08);font-style:normal;font-size:12px;font-weight:900;color:var(--teal);
+  }
+  @media (prefers-color-scheme: dark){.appchip i{color:var(--gold-soft)}}
+  @media (prefers-color-scheme: dark){.appchip i{background:rgba(243,233,200,.12)}}
+  .appchip s{text-decoration-color:var(--peach);text-decoration-thickness:2px}
+  .oneforall-arrow{
+    display:flex;align-items:center;gap:12px;justify-content:center;margin:20px 0 16px;
+    font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);
+  }
+  @media (prefers-color-scheme: dark){.oneforall-arrow{color:var(--gold-soft)}}
+  .oneforall-arrow::before,.oneforall-arrow::after{content:"";height:2px;width:44px;background:var(--line);border-radius:2px}
+  .one-pickyp{
+    background:linear-gradient(150deg,var(--teal) 0%,var(--teal-deep) 100%);
+    border-radius:18px;padding:18px;text-align:center;color:var(--cream);
+  }
+  .one-pickyp strong{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:28px;color:#fff;display:block;line-height:1.1}
+  .one-pickyp strong em{font-style:normal;color:var(--gold-soft)}
+  .one-pickyp p{margin-top:8px;font-size:15px;line-height:1.5;color:#E9E2C8;max-width:52ch;margin-inline:auto}
+  .one-pickyp .covers{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+  .one-pickyp .covers span{font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:999px;border:1px solid rgba(243,233,200,.4);color:var(--cream)}
+
+  /* ---------- ONE-STOP SHOP ---------- */
+  .onestop{
+    margin-top:26px;border-radius:26px;overflow:hidden;
+    background:linear-gradient(150deg,var(--teal) 0%,var(--teal-deep) 100%);
+    color:var(--cream);padding:30px 22px 28px;text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .onestop h2{font-size:clamp(32px,7vw,48px);color:#fff}
+  .onestop h2 em{font-style:normal;color:var(--gold-soft)}
+  .onestop .contrast{
+    margin:20px auto 0;max-width:56ch;font-size:16.5px;line-height:1.6;color:#E9E2C8;
+  }
+  .singles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .singles span{
+    font-size:13.5px;font-weight:700;padding:8px 13px;border-radius:999px;
+    border:1.5px solid rgba(255,158,125,.65);color:#FFD9CB;
+    text-decoration:line-through;text-decoration-thickness:1.5px;
+  }
+  .onestop .arc{
+    margin:20px auto 0;max-width:52ch;font-size:17px;line-height:1.6;color:#fff;font-weight:500;
+  }
+  .onestop .arc strong{color:var(--gold-soft)}
+
+  /* ---------- REELS ---------- */
+  .reels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+  @media(min-width:760px){.reels{grid-template-columns:repeat(4,1fr)}}
+  .reel{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:var(--teal-deep)}
+  .reel img{width:100%;height:100%;object-fit:cover}
+  .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,35,44,.12) 55%,rgba(6,35,44,.85))}
+  .reel .play{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);z-index:2;
+    width:54px;height:54px;border-radius:50%;background:rgba(243,233,200,.92);
+    display:grid;place-items:center;
+  }
+  .reel figcaption{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;color:#fff}
+  .reel figcaption strong{display:block;font-size:16px;line-height:1.25}
+  .reel figcaption span{font-size:12.5px;font-weight:700;color:var(--gold-soft)}
+
+  /* ---------- STORY / DETROIT ---------- */
+  .story{margin-top:22px;display:grid;gap:0;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--cream-card)}
+  @media(min-width:760px){.story{grid-template-columns:1.1fr 1fr}}
+  .story figure{margin:0;min-height:240px}
+  .story figure img{width:100%;height:100%;object-fit:cover}
+  .story .copy{padding:26px 22px}
+  .story h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:28px;margin:0}
+  .story p{margin-top:12px;font-size:16.5px;line-height:1.6;color:var(--ink-soft)}
+  .story p strong{color:var(--ink)}
+  .detroit{margin-top:22px;position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+  .detroit img{width:100%;height:300px;object-fit:cover}
+  @media(min-width:760px){.detroit img{height:360px}}
+  .detroit .overlay{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:24px;background:linear-gradient(180deg,transparent 40%,rgba(6,35,44,.88));
+    color:#fff;
+  }
+  .detroit h3{font-size:clamp(26px,6vw,38px);color:#fff}
+  .detroit p{margin-top:8px;font-size:16px;color:#E9E2C8;max-width:44ch;line-height:1.5}
+  .detroit .tag{
+    align-self:flex-start;margin-bottom:auto;
+    background:var(--gold);color:var(--teal-deep);font-weight:900;font-size:13px;
+    letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:56px;background:var(--teal-deep);color:var(--cream);
+    padding:36px 0 42px;text-align:center;
+  }
+  footer img{width:84px;height:84px;border-radius:22px;margin:0 auto 14px}
+  footer .name{font-family:"DM Serif Display",Georgia,serif;font-size:30px;color:#fff}
+  footer .tagline{margin-top:4px;color:var(--gold-soft);font-weight:700;letter-spacing:.06em}
+  footer .soon{margin-top:16px;font-size:15px;color:#D8D2B4;line-height:1.6}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important;animation:none !important}
+  }
+
+  /* ---------- BETA DOWNLOAD (pickyp.com) ---------- */
+  .beta-top{text-align:center;padding:36px 18px 10px}
+  .beta-top img.chef{width:170px;height:170px;border-radius:36px;margin:0 auto 8px;box-shadow:var(--shadow)}
+  .beta-name{font-family:"DM Serif Display",Georgia,serif;font-size:2.3rem;line-height:1.05;color:var(--ink)}
+  .beta-tag{font-size:1.08rem;line-height:1.5;margin:10px auto 24px;max-width:360px;color:var(--ink-soft)}
+  .dl-btn{display:block;background:var(--teal);color:var(--cream);font-size:1.35rem;font-weight:700;text-decoration:none;padding:20px 24px;border-radius:18px;max-width:360px;margin:0 auto;border:3px solid var(--gold)}
+  .dl-btn:active{background:var(--teal-deep)}
+  .beta-meta{margin-top:12px;font-size:.92rem;color:var(--ink-soft)}
+  .install{text-align:left;max-width:360px;margin:30px auto 0;background:var(--cream-card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .install h2{font-size:1.15rem;text-align:center;margin-bottom:12px;color:var(--ink)}
+  .install li{margin:10px 0 10px 18px;font-size:.98rem;line-height:1.4;color:var(--ink)}
+  .install .samsung{margin-top:14px;font-size:.93rem;line-height:1.45;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:12px}
+  .beta-free{margin-top:24px;font-weight:900;letter-spacing:.08em;color:var(--teal)}
+  @media (prefers-color-scheme: dark){.beta-free{color:var(--gold-soft)}}
+  .hero-dl{margin:26px 16px 0}
+  .hero-dl .dl-btn{background:var(--gold);color:var(--teal-deep);border-color:var(--cream)}
+  .hero-dl .dl-btn:active{background:var(--gold-soft)}
+  .hero-dl-meta{margin-top:10px;font-size:.9rem;color:#D8D2B4}
+  .bottom-dl{text-align:center;padding:44px 18px 4px}
+  .bottom-dl .lead{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(24px,6vw,32px);color:var(--ink);margin-bottom:18px}
 </style>
 </head>
 <body>
-  <img class="chef" src="chef-p.png" alt="Chef P">
-  <h1>Picky P</h1>
-  <p class="tag">Picky P is everything food. One photo — reviews, recipes, pickup, delivery, cook it. And it's all free.</p>
+<!-- BETA DOWNLOAD — top block kept from the original pickyp.com page -->
+<div class="beta-top" id="download">
+  <img class="chef" src="chef-p.png" alt="Chef P" />
+  <div class="beta-name">Picky P</div>
+  <p class="beta-tag">Picky P is everything food. One photo — reviews, recipes, pickup, delivery, cook it. And it's all free.</p>
   <a class="dl-btn" href="https://github.com/pickypapp/picky-p-beta/releases/download/v1.0.0-beta/PickyP-Beta.apk" download="PickyP-Beta.apk">Download Picky P Beta</a>
-  <p class="meta">Android phones only for this beta · iPhone comes later</p>
-  <div class="steps">
+  <p class="beta-meta">Android phones only for this beta · iPhone comes later</p>
+  <div class="install">
     <h2>Install in 4 taps</h2>
     <ol>
       <li><strong>Tap Download</strong> — the Picky P app file downloads to your phone.</li>
       <li><strong>Open the file</strong> — tap the download notification, or find PickyP-Beta.apk in your Downloads.</li>
       <li><strong>Allow, then Install</strong> — if Android asks, allow installs from your browser, then tap Install. That's normal for a beta outside the Play Store.</li>
-      <li><strong>Open Picky P</strong> — sign up, and Chef P takes it from there.</li>
+      <li><strong>Open Picky P</strong> — no account needed to look around; Chef P takes it from there.</li>
     </ol>
+    <p class="samsung"><strong>Samsung phone and the install gets blocked?</strong> Turn off Auto Blocker: Settings → Security and privacy → Auto Blocker → Off, then install. You can turn it back on afterward.</p>
   </div>
-  <p class="free">IT'S ALL FREE</p>
+  <p class="beta-free">IT'S ALL FREE</p>
+</div>
+
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-pills">
+    <span class="soon-pill"><span class="dot"></span> Beta live now</span>
+    <span class="free-pill">100% Free</span>
+  </div>
+  <img class="hero-logo" src="assets/logo-full.jpg" alt="Picky P logo — a golden laurel wreath around a peach-gold flame whose inner curve forms the letter P, with the words Picky P, for picky people" width="1920" height="1280" />
+  <h1>Stop deciding.<br /><em>Start swiping.</em></h1>
+  <p class="sub">You don&rsquo;t know what you want to eat &mdash; until you see it. Swipe through real dishes. Chef&nbsp;P learns your taste.</p>
+  <div class="free-hero" role="emphasis" aria-label="It's all free">
+    <div class="free-hero-inner">
+      <strong>IT&rsquo;S ALL FREE.</strong>
+      <span>No subscription. No paywall. No premium tier. Every feature — free.</span>
+    </div>
+  </div>
+  <div><span class="hero-oneline">10&ndash;15 apps <span>&rarr;</span> 1 Picky P <span>&middot;</span> FREE</span></div>
+  <div class="hero-dl">
+    <a class="dl-btn" href="https://github.com/pickypapp/picky-p-beta/releases/download/v1.0.0-beta/PickyP-Beta.apk" download="PickyP-Beta.apk">Download Picky P Beta</a>
+    <p class="hero-dl-meta">Android beta &middot; Free</p>
+  </div>
+  <div class="hero-strip" aria-hidden="true">
+    <figure><img src="assets/dish-ramen.jpg" alt="" loading="lazy" /></figure>
+    <figure><img src="assets/dish-sushi.jpg" alt="" loading="lazy" /></figure>
+    <figure><img src="assets/dish-tacos.jpg" alt="" loading="lazy" /></figure>
+    <figure><img src="assets/dish-alfredo.jpg" alt="" loading="lazy" /></figure>
+  </div>
+</header>
+
+<div class="free-band" aria-label="Picky P is free">
+  <strong>Everything in Picky P is FREE</strong>
+  <p>Calorie tracker &middot; Chef P &middot; Virtual Kitchen &middot; Travel &middot; Discovery &middot; Recipes &middot; Meal plans — $0</p>
+</div>
+
+<main>
+  <!-- FROM A REEL -->
+  <div class="wrap">
+    <div class="from-reel">
+      <span class="playbubble"><svg width="20" height="20" viewBox="0 0 24 24" fill="#F3E9C8" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></span>
+      <div class="txt">
+        <strong>Came here from one of our Reels?</strong>
+        <p>You&rsquo;re in the right place. This is the app in the videos &mdash; and the Android beta is live now, with the download right at the top of this page. One app instead of 10&ndash;15: the swipe deck, Chef P, the five tabs, and the newest features no single food app has done before &mdash; all in Picky P, and <strong>all of it free</strong>.</p>
+      </div>
+      <a class="watch-btn" href="https://facebook.com/reel/1929986301694889/" target="_blank" rel="noopener">Watch the Reel on Facebook</a>
+    </div>
+
+    <!-- ONE APP INSTEAD OF 10-15 -->
+    <div class="oneforall" aria-labelledby="oneforall-title">
+      <div class="oneforall-top">
+        <h2 class="bigcount" id="oneforall-title">10&ndash;15 apps.<br /><em>One Picky P.</em></h2>
+        <p>Right now your phone needs a different app for every food job. <strong>Picky P replaces all of them</strong> &mdash; one app, one profile, one chef who already knows you.</p>
+        <div><span class="free-line">And it&rsquo;s all free — $0</span></div>
+      </div>
+      <div class="appgrid" aria-label="The separate apps Picky P replaces">
+        <div class="appchip"><i>1</i><s>Calorie tracker</s></div>
+        <div class="appchip"><i>2</i><s>Food snap logger</s></div>
+        <div class="appchip"><i>3</i><s>Recipe app</s></div>
+        <div class="appchip"><i>4</i><s>Meal planner</s></div>
+        <div class="appchip"><i>5</i><s>Grocery list app</s></div>
+        <div class="appchip"><i>6</i><s>Budget builder</s></div>
+        <div class="appchip"><i>7</i><s>Dislikes &amp; allergy app</s></div>
+        <div class="appchip"><i>8</i><s>Fridge &amp; pantry tracker</s></div>
+        <div class="appchip"><i>9</i><s>Expiration tracker</s></div>
+        <div class="appchip"><i>10</i><s>Delivery app</s></div>
+        <div class="appchip"><i>11</i><s>Takeout app</s></div>
+        <div class="appchip"><i>12</i><s>Restaurant finder</s></div>
+      </div>
+      <div class="oneforall-arrow">All of it becomes</div>
+      <div class="one-pickyp">
+        <strong>Picky P is <em>everything food.</em></strong>
+        <p>From the recipe you find online or right here, to planning, shopping, and cooking from what&rsquo;s already in your kitchen &mdash; to dinner delivered to your doorstep. No switching apps. No re-typing your allergies, dislikes, budget, or goals ever again.</p>
+        <p style="margin-top:12px"><strong style="display:inline;font-family:inherit;font-size:17px;color:var(--gold-soft)">FREE.</strong> <span style="color:#fff">No subscription to replace 10&ndash;15 paid apps with another paid app. Picky P is free.</span></p>
+        <div class="covers"><span>Calories</span><span>Recipes</span><span>Meal plans</span><span>Groceries</span><span>Budget</span><span>Allergies</span><span>Kitchen</span><span>Delivery</span><span>Takeout</span><span>Travel</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SWIPE DEMO -->
+  <section class="wrap" aria-labelledby="demo-title">
+    <div class="kicker">Try a taste</div>
+    <h2 class="sec-title" id="demo-title">This is the whole idea</h2>
+    <p class="sec-lede">Left means &ldquo;not today.&rdquo; Right means &ldquo;yum.&rdquo; Go ahead &mdash; swipe the deck. Every card is a real photo of a real dish.</p>
+
+    <div class="demo">
+      <div class="demo-head">
+        <img src="assets/logo-icon.webp" alt="" width="1600" height="1600" />
+        <div>
+          <strong>Swipe the deck</strong>
+          <span>Drag a card, or tap a button below</span>
+        </div>
+      </div>
+      <div class="deck" id="deck"></div>
+      <div id="demo-end" class="demo-done" hidden>
+        <img src="assets/logo-icon.webp" alt="" width="1600" height="1600" />
+        <strong>That&rsquo;s it. You just decided.</strong>
+        <p>In the app, Chef P takes it from here &mdash; pickup, delivery, or the recipe with ingredients.</p>
+        <button class="restart" id="restart" type="button">Swipe it again</button>
+      </div>
+      <div class="demo-actions" id="demo-actions">
+        <button class="act pass" id="btn-pass" type="button" aria-label="Pass — not today">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+        <button class="act undo" id="btn-undo" type="button" aria-label="Undo last swipe" disabled>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+        </button>
+        <button class="act yum" id="btn-yum" type="button" aria-label="Yum — I want this">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </button>
+      </div>
+      <p class="demo-status" id="demo-status" role="status"></p>
+      <p class="hint">Demo only &mdash; nothing is saved or sent anywhere.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="wrap" aria-labelledby="how-title">
+    <div class="kicker">How it works</div>
+    <h2 class="sec-title" id="how-title">Three steps to dinner</h2>
+    <div class="steps">
+      <article class="step">
+        <figure><img src="assets/dish-burger.jpg" alt="A gourmet cheeseburger with melted cheese, lettuce, and tomato" loading="lazy" /></figure>
+        <div class="body">
+          <span class="num">1</span>
+          <h3>Swipe</h3>
+          <p>Real dishes, one photo at a time. Left for no, right for yum. No endless scrolling through menus.</p>
+        </div>
+      </article>
+      <article class="step">
+        <figure><img src="assets/dish-buddha.jpg" alt="A colorful grain bowl with quinoa, roasted vegetables, avocado, and chickpeas" loading="lazy" /></figure>
+        <div class="body">
+          <span class="num">2</span>
+          <h3>Chef P remembers</h3>
+          <p>Your personal AI chef learns what you love. The allergy filter runs first, so anything you&rsquo;re allergic to never reaches your deck.</p>
+        </div>
+      </article>
+      <article class="step">
+        <figure><img src="assets/dish-tacos.jpg" alt="Street tacos topped with onion and cilantro, with lime and salsas" loading="lazy" /></figure>
+        <div class="body">
+          <span class="num">3</span>
+          <h3>Get it your way</h3>
+          <p>Found the one? Pick how it gets to your table.</p>
+          <div class="ways"><span>Pick it up</span><span>Delivered</span><span>Cook it &mdash; ingredients included</span></div>
+        </div>
+      </article>
+    </div>
+
+  </section>
+
+  <!-- CHEF P -->
+  <section class="wrap" aria-labelledby="chefp-title">
+    <div class="kicker">Chef P</div>
+    <h2 class="sec-title" id="chefp-title">A personal chef, not an assistant <span class="free-tag">Free</span></h2>
+    <p class="sec-lede">Chef P is one of the stars of Picky P — and he&rsquo;s free. Tell it about yourself once, and it puts that to work everywhere &mdash; in at most three taps. Real photos first, recipes sourced, and the allergy filter runs before anything reaches you.</p>
+
+    <div class="chefp">
+      <div class="copy">
+        <h3>Five jobs, one chef</h3>
+        <p>Your cravings in plain words &mdash; &ldquo;cheesy and crunchy, but not too heavy&rdquo; &mdash; and Chef P handles the rest.</p>
+        <div class="box">
+          <small>Chef P remembers</small>
+          <div class="chips">
+            <span class="chip">Shellfish allergy &mdash; filtered out</span>
+            <span class="chip">No black olives. Ever.</span>
+            <span class="chip good">Loves spicy</span>
+            <span class="chip good">Extra cheese</span>
+          </div>
+          <p class="note">Examples of the kinds of likes, dislikes, and allergies Chef P keeps for each person.</p>
+        </div>
+      </div>
+      <div class="jobs">
+        <div class="job"><strong>Know</strong><p>One shared profile: likes and dislikes, allergies, body type and goal, budget, schedule, kitchen, household, cravings, cooking skill, and equipment.</p></div>
+        <div class="job"><strong>Safety</strong><p>The allergy hard filter runs before any suggestion &mdash; a dish that fails it never reaches your deck, your plan, or your list.</p></div>
+        <div class="job"><strong>Kitchen</strong><p>Your virtual kitchen: what&rsquo;s actually in your fridge, freezer, and pantry, what&rsquo;s about to expire &mdash; and a heads-up before it does, with a recipe to use it up.</p></div>
+        <div class="job"><strong>Plan</strong><p>What&rsquo;s for today &mdash; decided ahead, so dinner stops being a daily debate.</p></div>
+        <div class="job"><strong>Shop</strong><p>One weekly list: &ldquo;Pick up these items &mdash; this is what you need for the rest of the week.&rdquo;</p></div>
+        <div class="job"><strong>Travel</strong><p>Tap the Travel button, pick a city, and Chef P re-gears everything to eating there &mdash; local dishes first. One tap brings you home.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEVER SEEN BEFORE -->
+  <section class="wrap" aria-labelledby="new-title">
+    <div class="kicker">Never seen before</div>
+    <h2 class="sec-title" id="new-title">Things no food app has done <span class="free-tag">All Free</span></h2>
+    <p class="sec-lede">This is the part people come from Facebook to check out. Not another menu, not another tracker &mdash; a kitchen that keeps itself, and a chef who does the remembering. <strong>Every feature below is free.</strong></p>
+    <div class="feats">
+      <div class="feat">
+        <span class="fno">1</span>
+        <h3>Snap it. Calories tracked.<span class="newtag">New</span></h3>
+        <p>Take <strong>one snapshot of your food</strong> and Picky P tracks the calories for you. No typing, no searching a database, no weighing portions &mdash; the photo is the log entry, and it lands in Health against your goal.</p>
+      </div>
+      <div class="feat">
+        <span class="fno">2</span>
+        <h3>One-Snap Receipt<span class="newtag">New</span></h3>
+        <p><strong>One snap of your grocery receipt</strong> and everything on it drops into your Kitchen, in the right spot &mdash; fridge, freezer, or pantry. Receipt&rsquo;s a long one? A quick video does the same job. No typing in a single item.</p>
+      </div>
+      <div class="feat">
+        <span class="fno">3</span>
+        <h3>Your Virtual Kitchen<span class="newtag">New</span></h3>
+        <p>Open the Kitchen tab and you&rsquo;re <strong>looking inside your own kitchen</strong> &mdash; your fridge, your freezer, your cabinets, as they actually are. And with a <strong>Kitchen Inventory Snapshot</strong> &mdash; one photo of a shelf or the fridge door &mdash; your inventory updates itself.</p>
+      </div>
+      <div class="feat">
+        <span class="fno">4</span>
+        <h3>No more expired food<span class="newtag">New</span></h3>
+        <p>Picky P tracks the dates on everything you bring home and <strong>warns you before food turns</strong> &mdash; with a recipe to use it while it&rsquo;s still good, or a way to save it instead of binning it. <strong>No more expired food hiding in your fridge and pantry.</strong></p>
+      </div>
+      <div class="feat">
+        <span class="fno">5</span>
+        <h3>The Travel button<span class="newtag">New</span></h3>
+        <p>Tap <strong>Travel</strong>, pick a city, and the whole app re-gears: the deck leads with that city&rsquo;s local food, Chef P plans your meals there, and your allergy filter travels with you. One tap takes you back home.</p>
+      </div>
+      <div class="feat">
+        <span class="fno">6</span>
+        <h3>Discovery Mode<span class="newtag">New</span></h3>
+        <p>Stuck in a food rut? <strong>Discovery Mode</strong> pushes past your usual orders &mdash; new cuisines, new dishes, things you&rsquo;d never have searched for &mdash; still filtered through your allergies and dislikes. Adventurous, never reckless.</p>
+      </div>
+      <div class="feat">
+        <span class="fno">7</span>
+        <h3>Bites become your deck</h3>
+        <p>Every Bite carries its recipe. Love a dish in a video and it can <strong>land in your Swipe deck</strong> &mdash; and over time your deck fills with the creators and local restaurants you actually follow, not a generic catalogue.</p>
+      </div>
+      <div class="feat">
+        <span class="fno">8</span>
+        <h3>Deals &amp; Coupons<span class="newtag">New</span></h3>
+        <p>Budget the meal, then Picky P finds the savings. Delivery offers at checkout, &lsquo;on sale this week&rsquo; flags on your grocery list, and one-tap links to clip coupons in your store&rsquo;s own app. List total vs after-deals total, so you see what you actually save. Free, like everything else.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONE-STOP SHOP -->
+  <div class="wrap">
+    <div class="onestop">
+      <h2>One for all.<br />Picky P is <em>everything food.</em></h2>
+      <p style="margin-top:14px"><span class="free-pill">It&rsquo;s all free</span></p>
+      <p class="contrast">You shouldn&rsquo;t need <strong style="color:#fff">10&ndash;15 different health and food apps</strong> to eat well. One tracks calories. One logs dislikes. One builds a budget. One does groceries, one does recipes, one does delivery, one does takeout &mdash; and none of them talk to each other, so you type the same allergies and goals into every single one.</p>
+      <div class="singles" aria-hidden="true">
+        <span>Calorie tracker only</span>
+        <span>Recipe app only</span>
+        <span>Meal planner only</span>
+        <span>Grocery list only</span>
+        <span>Dislikes list only</span>
+        <span>Budget builder only</span>
+        <span>Pantry tracker only</span>
+        <span>Delivery only</span>
+        <span>Takeout only</span>
+        <span>Restaurant finder only</span>
+      </div>
+      <p class="arc">Picky P is <strong>one app for all of it</strong> &mdash; the one-stop shop. From the recipes you find online or right here, to planning the week, to cooking from what&rsquo;s in your kitchen, to <strong>dinner delivered to your doorstep</strong>. One download. One profile. Everything food. <strong>And it&rsquo;s free — no subscription, no paywall.</strong></p>
+    </div>
+  </div>
+
+  <!-- FIVE TABS -->
+  <section class="wrap" aria-labelledby="tabs-title">
+    <div class="kicker">The app</div>
+    <h2 class="sec-title" id="tabs-title">Five tabs. That&rsquo;s the whole app. <span class="free-tag">Free</span></h2>
+    <p class="sec-lede">Everything those 10&ndash;15 other apps do lives in one of five places &mdash; with Swipe, the decider, right in the centre. No app-switching, no starting over. <strong>All five tabs, all free.</strong></p>
+    <div class="tabsbar" aria-hidden="true">
+      <div class="tab"><span class="bubble"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></span>Bite</div>
+      <div class="tab"><span class="bubble"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.95 6.36 6.98.72-5.2 4.73 1.42 6.87L12 17.77l-6.15 3.41 1.42-6.87-5.2-4.73 6.98-.72L12 2.5z"/></svg></span>Chef P</div>
+      <div class="tab centre"><span class="bubble"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>Swipe</div>
+      <div class="tab"><span class="bubble"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12"/><path d="M9 6.5v2M9 13v3"/></svg></span>Kitchen</div>
+      <div class="tab"><span class="bubble"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>Health</div>
+    </div>
+    <div class="tabnotes">
+      <div class="tabnote"><strong>Bite</strong><p>The food-only video feed &mdash; two lanes in one tab: quick Bites and longer Feeds, no 90-second cap. A dish you love in a Bite can land in your Swipe deck.</p></div>
+      <div class="tabnote"><strong>Chef P</strong><p>Your personal AI chef &mdash; today&rsquo;s plan, the week&rsquo;s list, and the Travel button when you&rsquo;re eating somewhere new.</p></div>
+      <div class="tabnote"><strong>Swipe</strong><p>The decider. Real photos of real dishes &mdash; left for no, right for yum. Flip on Discovery Mode to wander further.</p></div>
+      <div class="tabnote"><strong>Kitchen</strong><p>Your virtual kitchen &mdash; stocked by One-Snap Receipt, kept current with inventory snapshots, and watched so nothing quietly expires. Leftover Remix turns last night&rsquo;s extras into tonight&rsquo;s dinner.</p></div>
+      <div class="tabnote"><strong>Health</strong><p>Your body goals live here &mdash; and the calorie tracker: snap a photo of your food and it&rsquo;s logged, kept in step with the body you&rsquo;re building for.</p></div>
+    </div>
+  </section>
+
+  <!-- BITE -->
+  <section class="wrap" aria-labelledby="reels-title">
+    <div class="kicker">Bite</div>
+    <h2 class="sec-title" id="reels-title">Food. Only food.</h2>
+    <p class="sec-lede">Bite is Picky P&rsquo;s food-only video feed &mdash; quick Bites for a fast craving, longer Feeds when a cook really gets going. No 90-second cap, nothing but food. Chef P&rsquo;s videos live on Facebook &mdash; the previews below are the flavour.</p>
+    <div class="reels">
+      <figure class="reel" style="margin:0">
+        <img src="assets/dish-ramen.jpg" alt="Four bowls of ramen with eggs, greens, and toppings" loading="lazy" />
+        <span class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0E4A5A" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></span>
+        <figcaption><strong>Ramen, four ways</strong><span>Bite preview</span></figcaption>
+      </figure>
+      <figure class="reel" style="margin:0">
+        <img src="assets/dish-sushi.jpg" alt="A platter of fresh nigiri and maki sushi" loading="lazy" />
+        <span class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0E4A5A" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></span>
+        <figcaption><strong>The sushi board</strong><span>Bite preview</span></figcaption>
+      </figure>
+      <figure class="reel" style="margin:0">
+        <img src="assets/dish-alfredo.jpg" alt="A bowl of creamy chicken pasta" loading="lazy" />
+        <span class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0E4A5A" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></span>
+        <figcaption><strong>Creamy pasta pull</strong><span>Bite preview</span></figcaption>
+      </figure>
+      <figure class="reel" style="margin:0">
+        <img src="assets/dish-buddha.jpg" alt="A colorful grain bowl with avocado and roasted chickpeas" loading="lazy" />
+        <span class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0E4A5A" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></span>
+        <figcaption><strong>Build-a-bowl</strong><span>Bite preview</span></figcaption>
+      </figure>
+    </div>
+    <div class="bite-watch">
+      <p>Chef P is already posting &mdash; and the beta is live at the top of this page.</p>
+      <a class="watch-btn" href="https://facebook.com/reel/1929986301694889/" target="_blank" rel="noopener">Watch the latest Reel on Facebook</a>
+    </div>
+  </section>
+
+  <!-- WHY IT EXISTS -->
+  <section class="wrap" aria-labelledby="why-title">
+    <div class="kicker">Why Picky P exists</div>
+    <h2 class="sec-title" id="why-title">It started with sushi</h2>
+    <div class="story">
+      <figure><img src="assets/dish-sushi.jpg" alt="A large platter of fresh nigiri and maki sushi" loading="lazy" /></figure>
+      <div class="copy">
+        <h3>One photo should tell you everything</h3>
+        <p>New to the US, she just wanted good sushi &mdash; and couldn&rsquo;t find it. <strong>No clear reviews. No way to know if the fish was fresh, previously frozen, or farm-raised.</strong> Just Googling and guessing.</p>
+        <p>Picky P fixes that: one photo of a dish gives you the reviews, the sourcing, and every way to get it &mdash; pickup, delivery, carryout, or cook it yourself.</p>
+      </div>
+    </div>
+
+    <div class="detroit">
+      <img src="assets/detroit.webp" alt="The Detroit skyline at dusk along the river, with the Renaissance Center towers on the right" loading="lazy" width="1920" height="587" />
+      <div class="overlay">
+        <span class="tag">Our hometown</span>
+        <h3>Born in Detroit. Built for everywhere.</h3>
+        <p>Picky P started at home in Detroit &mdash; and from day one it was built for everywhere. The Android beta is live now.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<!-- BETA DOWNLOAD — repeated just above the footer -->
+<div class="bottom-dl">
+  <p class="lead">Ready when you are.</p>
+  <a class="dl-btn" href="https://github.com/pickypapp/picky-p-beta/releases/download/v1.0.0-beta/PickyP-Beta.apk" download="PickyP-Beta.apk">Download Picky P Beta</a>
+  <p class="beta-meta">Android phones only for this beta · iPhone comes later</p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-icon.webp" alt="" width="1600" height="1600" />
+    <div class="name">Picky P</div>
+    <div class="tagline">FOR PICKY PEOPLE</div>
+    <p class="soon">The Picky P beta is live on Android — <strong style="color:var(--gold-soft)">FREE to download, free to use.</strong><br />Stop deciding. Start swiping.<br /><strong style="color:var(--gold-soft)">Picky P is everything food. And it&rsquo;s all free.</strong></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var DISHES = [
+    { name: "Ramen night", tag: "Cozy · Brothy", img: "assets/dish-ramen.jpg", alt: "Four bowls of ramen with soft eggs, greens, and toppings" },
+    { name: "Smash burger", tag: "Cheesy · Crunchy", img: "assets/dish-burger.jpg", alt: "A gourmet cheeseburger with melted cheese, lettuce, and tomato" },
+    { name: "Street tacos", tag: "Fresh · Zesty", img: "assets/dish-tacos.jpg", alt: "Street tacos with onion, cilantro, lime, and salsas" },
+    { name: "Creamy pasta", tag: "Rich · Comfort", img: "assets/dish-alfredo.jpg", alt: "A bowl of creamy chicken pasta" },
+    { name: "Sushi board", tag: "Fresh · Clean", img: "assets/dish-sushi.jpg", alt: "A platter of fresh nigiri and maki sushi" },
+    { name: "Grain bowl", tag: "Light · Bright", img: "assets/dish-buddha.jpg", alt: "A colorful grain bowl with quinoa, avocado, and roasted vegetables" }
+  ];
+  var deck = document.getElementById('deck');
+  var endPanel = document.getElementById('demo-end');
+  var actions = document.getElementById('demo-actions');
+  var status = document.getElementById('demo-status');
+  var btnPass = document.getElementById('btn-pass');
+  var btnYum = document.getElementById('btn-yum');
+  var btnUndo = document.getElementById('btn-undo');
+  var history = [];
+  var yums = 0;
+
+  function build(){
+    deck.innerHTML = '';
+    history = []; yums = 0;
+    DISHES.slice().reverse().forEach(function(d, ri){
+      var i = DISHES.length - 1 - ri;
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.dataset.index = i;
+      card.innerHTML =
+        '<img src="' + d.img + '" alt="' + d.alt + '" draggable="false" />' +
+        '<div class="stamp yum">Yum</div><div class="stamp pass">Pass</div>' +
+        '<div class="label"><strong>' + d.name + '</strong><span>' + d.tag + '</span></div>';
+      deck.appendChild(card);
+      attachDrag(card);
+    });
+    endPanel.hidden = true;
+    deck.hidden = false;
+    actions.style.display = 'flex';
+    status.textContent = DISHES.length + ' dishes. Your call.';
+    updateUndo();
+  }
+
+  function topCard(){ return deck.querySelector('.card:last-child'); }
+
+  function updateUndo(){
+    btnUndo.disabled = history.length === 0;
+    var done = history.length >= DISHES.length;
+    btnPass.disabled = done; btnYum.disabled = done;
+  }
+
+  function decide(dir){
+    var card = topCard();
+    if(!card) return;
+    var d = DISHES[+card.dataset.index];
+    history.push({ card: card, dir: dir });
+    if(dir > 0) yums++;
+    card.style.transition = 'transform .32s ease, opacity .32s ease';
+    card.style.transform = 'translateX(' + (dir * 130) + '%) rotate(' + (dir * 14) + 'deg)';
+    card.style.opacity = '0';
+    setTimeout(function(){ card.remove(); afterSwipe(d, dir); }, 300);
+  }
+
+  function afterSwipe(d, dir){
+    if(dir > 0){
+      status.textContent = 'Yum — ' + d.name + '. Chef P noted it.';
+    } else {
+      status.textContent = 'Passed ' + d.name + '. Chef P won\u2019t push it again.';
+    }
+    if(history.length >= DISHES.length){
+      deck.hidden = true;
+      actions.style.display = 'none';
+      endPanel.hidden = false;
+      status.textContent = yums > 0
+        ? 'You yum\u2019d ' + yums + ' of ' + DISHES.length + '. Imagine that, but dinner\u2019s actually solved.'
+        : 'Tough crowd — Chef P loves a challenge. Try another round.';
+    }
+    updateUndo();
+  }
+
+  function undo(){
+    var last = history.pop();
+    if(!last) return;
+    if(last.dir > 0) yums--;
+    var card = last.card;
+    card.style.transition = 'none';
+    card.style.transform = 'translateX(' + (last.dir * 60) + '%) rotate(' + (last.dir * 8) + 'deg)';
+    card.style.opacity = '0';
+    deck.appendChild(card);
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        card.style.transition = 'transform .28s ease, opacity .28s ease';
+        card.style.transform = '';
+        card.style.opacity = '1';
+      });
+    });
+    endPanel.hidden = true;
+    deck.hidden = false;
+    actions.style.display = 'flex';
+    status.textContent = 'Back one. No harm done.';
+    updateUndo();
+  }
+
+  function attachDrag(card){
+    var startX = 0, dx = 0, dragging = false;
+    var yumStamp = card.querySelector('.stamp.yum');
+    var passStamp = card.querySelector('.stamp.pass');
+    card.addEventListener('pointerdown', function(e){
+      if(card !== topCard()) return;
+      dragging = true; startX = e.clientX; dx = 0;
+      card.style.transition = 'none';
+      card.setPointerCapture(e.pointerId);
+    });
+    card.addEventListener('pointermove', function(e){
+      if(!dragging) return;
+      dx = e.clientX - startX;
+      card.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / 18) + 'deg)';
+      yumStamp.style.opacity = dx > 24 ? Math.min(1, dx / 90) : 0;
+      passStamp.style.opacity = dx < -24 ? Math.min(1, -dx / 90) : 0;
+    });
+    function release(){
+      if(!dragging) return;
+      dragging = false;
+      yumStamp.style.opacity = 0; passStamp.style.opacity = 0;
+      if(dx > 90){ decide(1); }
+      else if(dx < -90){ decide(-1); }
+      else {
+        card.style.transition = 'transform .25s ease';
+        card.style.transform = '';
+      }
+    }
+    card.addEventListener('pointerup', release);
+    card.addEventListener('pointercancel', release);
+  }
+
+  btnPass.addEventListener('click', function(){ decide(-1); });
+  btnYum.addEventListener('click', function(){ decide(1); });
+  btnUndo.addEventListener('click', undo);
+  document.getElementById('restart').addEventListener('click', build);
+  build();
+})();
+</script>
 </body>
 </html>
